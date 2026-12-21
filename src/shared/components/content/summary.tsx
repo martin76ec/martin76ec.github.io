@@ -1,93 +1,70 @@
-import { MAX_BLOG_POSTS_HOME, MAX_VIDEOS_HOME, SUMMARY } from "@constants/defaults";
+import { authorDesc, authorShort } from "@constants/aboutme";
+import { MAX_BLOG_POSTS_HOME, MAX_VIDEOS_HOME, SECTIONS } from "@constants/defaults";
 import { esExperiences, experiences } from "@constants/experience";
 import { esProjects, projects } from "@constants/projects";
-import { TerminalLabel } from "@components/ui/terminal-label";
 import { cn } from "@lib/utils";
 import { useStore } from "@nanostores/react";
 import { ArrowRight } from "lucide-react";
+import { useState } from "react";
 import { langStore } from "src/shared/stores/lang-store";
-import { BlogList } from "./blogs";
 import { ExperienceList } from "./experience";
 import { ProjectList } from "./projects";
-import { VideoList } from "./videos";
+import { SectionHeader } from "./terminal-list";
+import { WritingList } from "./writing";
 
 interface Props {
   className?: string;
+}
+
+function AboutRow() {
+  const lang = useStore(langStore);
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div id="about" className="border-y border-border">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="group flex w-full items-center gap-6 py-5 text-left"
+      >
+        <h2 className="flex shrink-0 items-baseline gap-x-3 text-xl font-bold uppercase tracking-wider md:text-2xl">
+          <span>04</span>
+          <span className="text-muted-foreground">/</span>
+          <span>{SECTIONS.about[lang]}</span>
+        </h2>
+        <span aria-hidden className="hidden h-10 w-px shrink-0 bg-border md:block" />
+        <span className="flex-1 text-base text-foreground/90 md:text-lg">{authorShort[lang]}</span>
+        <ArrowRight
+          className={cn("h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1", open && "rotate-90 group-hover:translate-x-0")}
+        />
+      </button>
+      {open && <p className="max-w-2xl pb-6 text-base leading-relaxed text-muted-foreground">{authorDesc[lang]}</p>}
+    </div>
+  );
 }
 
 export function Summary({ className }: Props) {
   const lang = useStore(langStore);
 
   return (
-    <div className={cn("flex w-full flex-col gap-16 pb-[40vh]", className)}>
-      <div id="experience" className="flex w-full flex-col justify-start gap-4">
-        <div className="sticky top-0 z-20 flex items-center justify-between bg-background py-4">
-          <div className="flex items-center gap-2">
-            <h1 className="text-lg font-bold md:text-xl">{SUMMARY.experience[lang]}</h1>
-            <TerminalLabel variant="bracket" className="hidden text-sm md:inline-flex">
-              {SUMMARY.subExperience[lang]}
-            </TerminalLabel>
-          </div>
-          <span className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground hover:underline md:text-base">
-            <a className="flex gap-1" href="/experience">
-              Details
-            </a>
-            <ArrowRight name="external-link" className="h-3.5 w-3.5 md:h-4 md:w-4" />
-          </span>
-        </div>
+    <div className={cn("flex w-full flex-col gap-14 pb-[40vh]", className)}>
+      <section id="experience">
+        <SectionHeader index="01" title={SECTIONS.experience[lang]} tag={SECTIONS.recent[lang]} />
         <ExperienceList value={lang === "en" ? experiences : esExperiences} />
-      </div>
-      <div id="projects" className="flex w-full flex-col justify-start gap-4">
-        <div className="sticky top-0 z-20 flex items-center justify-between bg-background py-4">
-          <div className="flex items-center gap-2">
-            <h1 className="text-lg font-bold md:text-xl">{SUMMARY.projects[lang]}</h1>
-            <TerminalLabel variant="bracket" className="hidden text-sm md:inline-flex">
-              {SUMMARY.subProjects[lang]}
-            </TerminalLabel>
-          </div>
-          <span className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground hover:underline md:text-base">
-            <a className="flex gap-1" href="/projects">
-              More (Projects) 
-            </a>
-            <ArrowRight name="external-link" className="h-3.5 w-3.5 md:h-4 md:w-4" />
-          </span>
-        </div>
+      </section>
+
+      <section id="projects">
+        <SectionHeader index="02" title={SECTIONS.selectedWork[lang]} href="/projects" hrefLabel={SECTIONS.all[lang]} />
         <ProjectList value={lang === "en" ? projects : esProjects} />
-      </div>
-      <div id="blog" className="flex w-full flex-col justify-start gap-4">
-        <div className="sticky top-0 z-20 flex items-center justify-between bg-background py-4">
-          <div className="flex items-center gap-2">
-            <h1 className="text-lg font-bold md:text-xl">{SUMMARY.blog[lang]}</h1>
-            <TerminalLabel variant="bracket" className="hidden text-sm md:inline-flex">
-              {SUMMARY.subBlogs[lang]}
-            </TerminalLabel>
-          </div>
-          <span className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground hover:underline md:text-base">
-            <a className="flex gap-1" href="/blog">
-              More (Blog Posts)
-            </a>
-            <ArrowRight name="external-link" className="h-3.5 w-3.5 md:h-4 md:w-4" />
-          </span>
-        </div>
-        <BlogList limit={MAX_BLOG_POSTS_HOME} />
-      </div>
-      <div id="videos" className="flex w-full flex-col justify-start gap-4">
-        <div className="sticky top-0 z-20 flex items-center justify-between bg-background py-4">
-          <div className="flex items-center gap-2">
-            <h1 className="text-lg font-bold md:text-xl">{SUMMARY.videos[lang]}</h1>
-            <TerminalLabel variant="bracket" className="hidden text-sm md:inline-flex">
-              {SUMMARY.subVideos[lang]}
-            </TerminalLabel>
-          </div>
-          <span className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground hover:underline md:text-base">
-            <a className="flex gap-1" href="/blog#videos">
-              More (Videos)
-            </a>
-            <ArrowRight name="external-link" className="h-3.5 w-3.5 md:h-4 md:w-4" />
-          </span>
-        </div>
-        <VideoList limit={MAX_VIDEOS_HOME} />
-      </div>
+      </section>
+
+      <section id="writing">
+        <SectionHeader index="03" title={SECTIONS.writing[lang]} href="/blog" hrefLabel={SECTIONS.all[lang]} />
+        <WritingList limit={MAX_BLOG_POSTS_HOME + MAX_VIDEOS_HOME} />
+      </section>
+
+      <AboutRow />
     </div>
   );
 }

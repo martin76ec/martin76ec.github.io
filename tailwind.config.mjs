@@ -26,6 +26,7 @@ export default {
   		},
   		colors: {
                 ...brandColors,
+  			signal: '#5eeab4',
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',

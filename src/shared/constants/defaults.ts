@@ -54,6 +54,16 @@ export const SUMMARY = {
   },
 };
 
+export const SECTIONS = {
+  experience: { en: "Experience", es: "Experiencia" },
+  recent: { en: "recent", es: "reciente" },
+  projects: { en: "Projects", es: "Proyectos" },
+  selectedWork: { en: "Selected work", es: "Trabajo seleccionado" },
+  writing: { en: "Writing", es: "Escritos" },
+  about: { en: "About", es: "Sobre mí" },
+  all: { en: "all", es: "todo" },
+};
+
 export const HIDDEN_BLOG_POSTS = ["Test Blog"];
 export const MAX_BLOG_POSTS_HOME = 3;
 export const MAX_VIDEOS_HOME = 3;

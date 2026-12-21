@@ -10,6 +10,7 @@ import { Menu } from "./menu";
 import { Monkeytype } from "./monkeytype";
 import { ProductHunt } from "./product-hunt";
 import { SpainFlag } from "./spain-flag";
+import { TikTok } from "./tiktok";
 import { Spotify } from "./spotify";
 import { USFlag } from "./us-flag";
 import { Youtube } from "./youtube";
@@ -33,5 +34,6 @@ export function Icon({ name, className }: Props) {
   if (name === "cal") return <CalIcon className={className} />;
   if (name === "youtube") return <Youtube className={className} />;
   if (name === "huggingface") return <HuggingFace className={className} />;
+  if (name === "tiktok") return <TikTok className={className} />;
   return <USFlag className={className} />;
 }

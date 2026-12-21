@@ -10,6 +10,13 @@ import JepaLnn from "@lib/assets/jepa-lnn.png";
 import ComyIcon from "@lib/assets/comy-icon.png";
 import LewmPushT from "@lib/assets/lewm-push-t.png";
 
+export interface ProjectLink {
+  label: string;
+  href: string;
+  /** "store" renders as the primary button; anything else is an IconName for a social link. */
+  icon: "store" | "instagram" | "tiktok" | "youtube" | "github" | "linkedin";
+}
+
 export interface Project {
   name: string;
   image: string;
@@ -17,12 +24,29 @@ export interface Project {
   description: string;
   skills: string[];
   featured?: boolean;
+  /** Short pitch shown on featured cards instead of the description. */
+  tagline?: string;
+  highlights?: string[];
+  kind?: string;
+  /** Extra destinations shown as buttons on featured cards (store, social networks). */
+  links?: ProjectLink[];
+  /** Vertical promo video (served from /public) shown on featured cards. */
+  ad?: { src: string; poster: string };
   accentColor?: string;
 }
 
 export const projects: Project[] = [
   {
     name: "Comy",
+    tagline: "Micro-lessons for learning AI.",
+    highlights: ["duolingo-style lessons", "daily challenges", "streaks", "XP", "leagues"],
+    kind: "personal project",
+    links: [
+      { label: "Get it on Google Play", href: "https://play.google.com/store/apps/details?id=com.acodear.comy", icon: "store" },
+      { label: "Instagram", href: "https://www.instagram.com/comy.34/", icon: "instagram" },
+      { label: "TikTok", href: "https://www.tiktok.com/@comy.34", icon: "tiktok" },
+    ],
+    ad: { src: "/videos/comy-ad-en.mp4", poster: "/videos/comy-ad-en.jpg" },
     image: ComyIcon.src,
     description:
       "Duolingo-style micro-lessons for learning AI — short daily challenges, streaks, XP and leagues, wrapped around a custom WebGL mascot animated from scratch.",
@@ -33,6 +57,8 @@ export const projects: Project[] = [
   },
   {
     name: "Acodear",
+    tagline: "Learn to code by doing.",
+    highlights: ["video lessons", "hints", "built-in code editor"],
     image: Acodear.src,
     description: "Platform to learn to code, with video instructions, hints and a built-in code editor.",
     link: "https://www.acodear.com",
@@ -100,6 +126,15 @@ export const projects: Project[] = [
 export const esProjects: Project[] = [
   {
     name: "Comy",
+    tagline: "Microlecciones para aprender IA.",
+    highlights: ["lecciones estilo duolingo", "retos diarios", "rachas", "XP", "ligas"],
+    kind: "proyecto personal",
+    links: [
+      { label: "Disponible en Google Play", href: "https://play.google.com/store/apps/details?id=com.acodear.comy", icon: "store" },
+      { label: "Instagram", href: "https://www.instagram.com/comy.34/", icon: "instagram" },
+      { label: "TikTok", href: "https://www.tiktok.com/@comy.34", icon: "tiktok" },
+    ],
+    ad: { src: "/videos/comy-ad-en.mp4", poster: "/videos/comy-ad-en.jpg" },
     image: ComyIcon.src,
     description:
       "Microlecciones gamificadas para aprender IA, al estilo Duolingo — retos diarios cortos, rachas, XP y ligas, con una mascota animada en WebGL hecha desde cero.",
@@ -110,6 +145,8 @@ export const esProjects: Project[] = [
   },
   {
     name: "Acodear",
+    tagline: "Aprende a programar haciendo.",
+    highlights: ["lecciones en video", "pistas", "editor de código integrado"],
     image: Acodear.src,
     description:
       "Plataforma para aprender a programar, con instrucciones en video, pistas y un editor de código integrado.",
