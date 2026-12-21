@@ -1,15 +1,17 @@
 import { cn } from "@lib/utils";
 import { Music, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { RobotDream } from "./robot-dream";
 
 const TRACK_ID = "2423539855";
 const TRACK_TITLE = "リサフランク420 / 現代のコンピュー — Macintosh Plus";
 
-// checkerboard and equalizer are disabled (weight 0) for now - revisit later.
-// Set them back to 1 to bring them back into rotation.
+// Only the robot is in rotation; checkerboard, blobs and equalizer are disabled (weight 0).
+// Set a weight back to 1 to bring an effect back.
 const EFFECTS = [
+  { id: "robot", weight: 1 },
   { id: "checkerboard", weight: 0 },
-  { id: "blobs", weight: 1 },
+  { id: "blobs", weight: 0 },
   { id: "equalizer", weight: 0 },
 ] as const;
 type EffectId = (typeof EFFECTS)[number]["id"];
@@ -145,6 +147,14 @@ export function BackgroundMusic() {
           if (!open) setLayersMounted(false);
         }}
       >
+        {layersMounted && effect === "robot" && (
+          <>
+            <div className="rd-frost" />
+            <div className="rd-stage">
+              <RobotDream />
+            </div>
+          </>
+        )}
         {layersMounted && effect === "checkerboard" && <div className="vaporwave-checkerboard" />}
         {layersMounted && effect === "blobs" && (
           <>

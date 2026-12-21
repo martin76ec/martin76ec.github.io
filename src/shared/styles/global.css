@@ -287,3 +287,19 @@
   border-color: var(--project-accent);
   color: var(--project-accent);
 }
+
+/* Music-player effect: frosted layer + ASCII robot imagining unplugging itself (robot-dream.tsx). */
+.rd-frost {
+  position: absolute;
+  inset: 0;
+  background: hsl(var(--background) / 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.rd-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
