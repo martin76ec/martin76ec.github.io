@@ -4,8 +4,8 @@ export const authorRole = {
   es: "Ingeniero de Software y Emprendedor",
 };
 export const authorDesc = {
-  en: `I'm an Engineer from Quito, Ecuador, who aims to build things that our society can benefit from.`,
-  es: `Soy un ingeniero de 28 años de Quito, Ecuador, que busca construir cosas de las que nuestra sociedad pueda beneficiarse.`,
+  en: `I'm an Engineer from Quito, Ecuador, who aims to build things that our society can benefit from. These days I'm exploring world models, systems that learn how the world works, in search of machine intelligence.`,
+  es: `Soy un ingeniero de 28 años de Quito, Ecuador, que busca construir cosas de las que nuestra sociedad pueda beneficiarse. Hoy exploro los modelos del mundo, sistemas que aprenden cómo funciona el mundo, en busca de la inteligencia de las máquinas.`,
 };
 
 export const socialLinks = {

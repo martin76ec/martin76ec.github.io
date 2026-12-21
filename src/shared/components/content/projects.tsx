@@ -1,5 +1,6 @@
 import type { Project } from "@constants/projects";
 import { Badge } from "@components/ui/badge";
+import { BadgeList } from "@components/ui/badge-list";
 import { cn } from "@lib/utils";
 import { Star } from "lucide-react";
 
@@ -18,7 +19,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <div
         style={accentColor ? ({ "--project-accent": accentColor } as React.CSSProperties) : undefined}
         className={cn(
-          "group/project flex h-80 w-full cursor-pointer flex-col-reverse gap-4 overflow-hidden rounded-none bg-muted/50 px-6 py-4 backdrop-blur-md hover:bg-accent md:h-36 md:flex-row md:gap-8",
+          "group/project flex h-80 w-full cursor-pointer flex-col-reverse gap-4 overflow-hidden rounded-none bg-muted/50 px-6 py-4 hover:bg-accent md:h-36 md:flex-row md:gap-8",
           featured &&
             (accentColor
               ? "project-card-accent border-[0.3px] md:h-44"
@@ -57,17 +58,15 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </div>
             <p className="line-clamp-2 text-sm text-muted-foreground md:text-base">{project.description}</p>
           </div>
-          <div className="flex flex-wrap gap-2 overflow-hidden">
-            {project.skills.map((s) => (
-              <Badge
-                key={s}
-                variant={featured ? "outline" : undefined}
-                className={cn(featured && (accentColor ? "project-card-accent-badge" : "border-primary text-primary"))}
-              >
-                {s}
-              </Badge>
-            ))}
-          </div>
+          <BadgeList
+            items={project.skills}
+            max={4}
+            className="overflow-hidden"
+            badgeProps={{
+              variant: featured ? "outline" : undefined,
+              className: cn(featured && (accentColor ? "project-card-accent-badge" : "border-primary text-primary")),
+            }}
+          />
         </div>
       </div>
     </a>

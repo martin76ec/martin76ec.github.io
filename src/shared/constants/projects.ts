@@ -8,6 +8,7 @@ import SamVsYolo from "@lib/assets/sam-vs-yolo.png";
 import GlobalConnect from "@lib/assets/global-connect.png";
 import JepaLnn from "@lib/assets/jepa-lnn.png";
 import ComyIcon from "@lib/assets/comy-icon.png";
+import LewmPushT from "@lib/assets/lewm-push-t.png";
 
 export interface Project {
   name: string;
@@ -54,6 +55,14 @@ export const projects: Project[] = [
       "GlobalProtect-compatible VPN plugin for the Omarchy bar. Lists, connects, and disconnects NetworkManager VPN profiles (OpenConnect and OpenVPN) without ever touching sudo.",
     link: "https://plugins.omarchy.org/plugin.html?id=dev.martin.global-connect",
     skills: ["Python", "QML", "NetworkManager", "Linux"],
+  },
+  {
+    name: "LeWM Push-T Extended",
+    image: LewmPushT.src,
+    description:
+      "A small (5.7M) JEPA world model trained from pixels on Push-T with new block shapes, testing whether its imagined rollouts hold up on shapes it has never seen.",
+    link: "https://huggingface.co/martin76ec/lewm-push-t-extended",
+    skills: ["Python", "PyTorch", "JEPA", "World Models"],
   },
   {
     name: "jepa-lnn",
@@ -123,6 +132,14 @@ export const esProjects: Project[] = [
       "Plugin de VPN compatible con GlobalProtect para la barra de Omarchy. Lista, conecta y desconecta perfiles VPN de NetworkManager (OpenConnect y OpenVPN) sin usar sudo.",
     link: "https://plugins.omarchy.org/plugin.html?id=dev.martin.global-connect",
     skills: ["Python", "QML", "NetworkManager", "Linux"],
+  },
+  {
+    name: "LeWM Push-T Extended",
+    image: LewmPushT.src,
+    description:
+      "Un modelo de mundo JEPA pequeño (5.7M) entrenado desde píxeles en Push-T con nuevas formas de bloque, que evalúa si sus rollouts imaginados se sostienen en formas que nunca ha visto.",
+    link: "https://huggingface.co/martin76ec/lewm-push-t-extended",
+    skills: ["Python", "PyTorch", "JEPA", "Modelos del mundo"],
   },
   {
     name: "jepa-lnn",
