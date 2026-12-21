@@ -116,6 +116,12 @@ export function BackgroundMusic() {
     Array.from({ length: EQ_BAR_COUNT }).map((_, i) => ({ key: i, duration: 1, delay: 0 }))
   );
   const ceilings = useEqualizerCollision(open && effect === "equalizer");
+  // Keep the animated layers mounted only while open or fading out, so their
+  // infinite animations don't keep running behind the page when it's closed.
+  const [layersMounted, setLayersMounted] = useState(false);
+  useEffect(() => {
+    if (open) setLayersMounted(true);
+  }, [open]);
 
   useEffect(() => {
     setEffect(pickEffect());
@@ -132,15 +138,21 @@ export function BackgroundMusic() {
 
   return (
     <>
-      <div className={cn("vaporwave-overlay", open && "is-active")} aria-hidden="true">
-        {effect === "checkerboard" && <div className="vaporwave-checkerboard" />}
-        {effect === "blobs" && (
+      <div
+        className={cn("vaporwave-overlay", open && "is-active")}
+        aria-hidden="true"
+        onTransitionEnd={() => {
+          if (!open) setLayersMounted(false);
+        }}
+      >
+        {layersMounted && effect === "checkerboard" && <div className="vaporwave-checkerboard" />}
+        {layersMounted && effect === "blobs" && (
           <>
             <div className="vaporwave-blob vaporwave-blob--pink" />
             <div className="vaporwave-blob vaporwave-blob--mint" />
           </>
         )}
-        {effect === "equalizer" && (
+        {layersMounted && effect === "equalizer" && (
           <div className="vaporwave-equalizer">
             {bars.map((bar, i) => (
               <span

@@ -21,7 +21,7 @@ export function Summary({ className }: Props) {
   return (
     <div className={cn("flex w-full flex-col gap-16 pb-[40vh]", className)}>
       <div id="experience" className="flex w-full flex-col justify-start gap-4">
-        <div className="sticky top-0 z-20 flex items-center justify-between bg-background/95 py-4 backdrop-blur-sm">
+        <div className="sticky top-0 z-20 flex items-center justify-between bg-background py-4">
           <div className="flex items-center gap-2">
             <h1 className="text-lg font-bold md:text-xl">{SUMMARY.experience[lang]}</h1>
             <TerminalLabel variant="bracket" className="hidden text-sm md:inline-flex">
@@ -38,7 +38,7 @@ export function Summary({ className }: Props) {
         <ExperienceList value={lang === "en" ? experiences : esExperiences} />
       </div>
       <div id="projects" className="flex w-full flex-col justify-start gap-4">
-        <div className="sticky top-0 z-20 flex items-center justify-between bg-background/95 py-4 backdrop-blur-sm">
+        <div className="sticky top-0 z-20 flex items-center justify-between bg-background py-4">
           <div className="flex items-center gap-2">
             <h1 className="text-lg font-bold md:text-xl">{SUMMARY.projects[lang]}</h1>
             <TerminalLabel variant="bracket" className="hidden text-sm md:inline-flex">
@@ -55,7 +55,7 @@ export function Summary({ className }: Props) {
         <ProjectList value={lang === "en" ? projects : esProjects} />
       </div>
       <div id="blog" className="flex w-full flex-col justify-start gap-4">
-        <div className="sticky top-0 z-20 flex items-center justify-between bg-background/95 py-4 backdrop-blur-sm">
+        <div className="sticky top-0 z-20 flex items-center justify-between bg-background py-4">
           <div className="flex items-center gap-2">
             <h1 className="text-lg font-bold md:text-xl">{SUMMARY.blog[lang]}</h1>
             <TerminalLabel variant="bracket" className="hidden text-sm md:inline-flex">
@@ -72,7 +72,7 @@ export function Summary({ className }: Props) {
         <BlogList limit={MAX_BLOG_POSTS_HOME} />
       </div>
       <div id="videos" className="flex w-full flex-col justify-start gap-4">
-        <div className="sticky top-0 z-20 flex items-center justify-between bg-background/95 py-4 backdrop-blur-sm">
+        <div className="sticky top-0 z-20 flex items-center justify-between bg-background py-4">
           <div className="flex items-center gap-2">
             <h1 className="text-lg font-bold md:text-xl">{SUMMARY.videos[lang]}</h1>
             <TerminalLabel variant="bracket" className="hidden text-sm md:inline-flex">

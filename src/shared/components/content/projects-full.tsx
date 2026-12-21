@@ -33,7 +33,7 @@ export function ProjectCard({ project, query }: { project: Project; query: strin
     <div
       style={accentColor ? ({ "--project-accent": accentColor } as React.CSSProperties) : undefined}
       className={cn(
-        "border-1 flex min-h-64 w-full select-none flex-col gap-2 rounded-none border border-muted/80 bg-muted/50 px-8 py-6 backdrop-blur-md hover:bg-accent md:flex-row md:gap-24 lg:gap-8",
+        "border-1 flex min-h-64 w-full select-none flex-col gap-2 rounded-none border border-muted/80 bg-muted/50 px-8 py-6 hover:bg-accent md:flex-row md:gap-24 lg:gap-8",
         featured && (accentColor ? "project-card-accent" : "border-primary bg-primary/5 hover:bg-primary/10")
       )}
     >

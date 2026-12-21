@@ -1,5 +1,5 @@
 import mediumPosts from "@constants/medium-posts.json";
-import { Badge } from "@components/ui/badge";
+import { BadgeList } from "@components/ui/badge-list";
 import { HIDDEN_BLOG_POSTS } from "@constants/defaults";
 
 interface BlogPost {
@@ -19,7 +19,7 @@ interface BlogCardProps {
 export function BlogCard({ post }: BlogCardProps) {
   return (
     <a href={post.link} target="_blank" rel="noreferrer">
-      <div className="group/blog flex h-80 w-full cursor-pointer flex-col-reverse gap-4 overflow-hidden rounded bg-muted/50 px-6 py-4 backdrop-blur-md hover:bg-accent md:h-36 md:flex-row md:gap-8">
+      <div className="group/blog flex h-80 w-full cursor-pointer flex-col-reverse gap-4 overflow-hidden rounded bg-muted/50 px-6 py-4 hover:bg-accent md:h-36 md:flex-row md:gap-8">
         <div className="flex min-w-fit flex-col pt-1">
           <div className="box-border w-fit rounded border border-muted-foreground/30 group-hover/blog:border-muted-foreground/50 overflow-hidden">
             <img
@@ -39,11 +39,7 @@ export function BlogCard({ post }: BlogCardProps) {
             </div>
             <p className="text-sm text-muted-foreground line-clamp-2 md:text-base">{post.description}</p>
           </div>
-          <div className="flex flex-wrap gap-2 overflow-hidden">
-            {post.categories.map((c) => (
-              <Badge key={c}>{c}</Badge>
-            ))}
-          </div>
+          <BadgeList items={post.categories} max={4} className="overflow-hidden" />
         </div>
       </div>
     </a>

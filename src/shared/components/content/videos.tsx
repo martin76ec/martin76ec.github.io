@@ -17,7 +17,7 @@ interface VideoCardProps {
 export function VideoCard({ video }: VideoCardProps) {
   return (
     <a href={video.link} target="_blank" rel="noreferrer">
-      <div className="group/video flex h-80 w-full cursor-pointer flex-col-reverse gap-4 overflow-hidden rounded bg-muted/50 px-6 py-4 backdrop-blur-md hover:bg-accent md:h-36 md:flex-row md:gap-8">
+      <div className="group/video flex h-80 w-full cursor-pointer flex-col-reverse gap-4 overflow-hidden rounded bg-muted/50 px-6 py-4 hover:bg-accent md:h-36 md:flex-row md:gap-8">
         <div className="flex min-w-fit flex-col pt-1">
           <div className="relative box-border w-fit overflow-hidden rounded border border-muted-foreground/30 group-hover/video:border-muted-foreground/50">
             <img
