@@ -85,6 +85,7 @@ export const projects: Project[] = [
   {
     name: "LeWM Push-T Extended",
     image: LewmPushT.src,
+    tagline: "World-model research: does a robot's imagination hold up on shapes it has never seen?",
     description:
       "A small (5.7M) JEPA world model trained from pixels on Push-T with new block shapes, testing whether its imagined rollouts hold up on shapes it has never seen.",
     link: "https://huggingface.co/martin76ec/lewm-push-t-extended",
@@ -173,6 +174,7 @@ export const esProjects: Project[] = [
   {
     name: "LeWM Push-T Extended",
     image: LewmPushT.src,
+    tagline: "Investigación en modelos del mundo: ¿la imaginación de un robot se sostiene con formas que nunca ha visto?",
     description:
       "Un modelo de mundo JEPA pequeño (5.7M) entrenado desde píxeles en Push-T con nuevas formas de bloque, que evalúa si sus rollouts imaginados se sostienen en formas que nunca ha visto.",
     link: "https://huggingface.co/martin76ec/lewm-push-t-extended",

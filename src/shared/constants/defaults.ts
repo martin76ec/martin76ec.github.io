@@ -55,6 +55,8 @@ export const SUMMARY = {
 };
 
 export const SECTIONS = {
+  proof: { en: "Proof of work", es: "Prueba de trabajo" },
+  proofTag: { en: "watch", es: "mira" },
   experience: { en: "Experience", es: "Experiencia" },
   recent: { en: "recent", es: "reciente" },
   projects: { en: "Projects", es: "Proyectos" },
@@ -63,6 +65,14 @@ export const SECTIONS = {
   about: { en: "About", es: "Sobre mí" },
   all: { en: "all", es: "todo" },
 };
+
+/** What the "00 / Proof of work" block shows: a YouTube video id and a project name from projects.ts. */
+export const FEATURED_VIDEO_ID = "_Z2A4Gl0N1Y";
+export const FEATURED_VIDEO_PITCH = {
+  en: "Fine-tuning a language model from scratch: no notebooks, no AI-written code.",
+  es: "Ajustando un modelo de lenguaje desde cero: sin notebooks, sin código escrito por IA.",
+};
+export const FEATURED_PROJECT = "LeWM Push-T Extended";
 
 export const HIDDEN_BLOG_POSTS = ["Test Blog"];
 export const MAX_BLOG_POSTS_HOME = 3;

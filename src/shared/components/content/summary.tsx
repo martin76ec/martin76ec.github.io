@@ -1,5 +1,5 @@
 import { authorDesc, authorShort } from "@constants/aboutme";
-import { MAX_BLOG_POSTS_HOME, MAX_VIDEOS_HOME, SECTIONS } from "@constants/defaults";
+import { FEATURED_PROJECT, MAX_BLOG_POSTS_HOME, MAX_VIDEOS_HOME, SECTIONS } from "@constants/defaults";
 import { esExperiences, experiences } from "@constants/experience";
 import { esProjects, projects } from "@constants/projects";
 import { cn } from "@lib/utils";
@@ -9,6 +9,7 @@ import { useState } from "react";
 import { langStore } from "src/shared/stores/lang-store";
 import { ExperienceList } from "./experience";
 import { ProjectList } from "./projects";
+import { Proof } from "./proof";
 import { SectionHeader } from "./terminal-list";
 import { WritingList } from "./writing";
 
@@ -49,6 +50,8 @@ export function Summary({ className }: Props) {
 
   return (
     <div className={cn("flex w-full flex-col gap-14 pb-[40vh]", className)}>
+      <Proof />
+
       <section id="experience">
         <SectionHeader index="01" title={SECTIONS.experience[lang]} tag={SECTIONS.recent[lang]} />
         <ExperienceList value={lang === "en" ? experiences : esExperiences} />
@@ -56,7 +59,7 @@ export function Summary({ className }: Props) {
 
       <section id="projects">
         <SectionHeader index="02" title={SECTIONS.selectedWork[lang]} href="/projects" hrefLabel={SECTIONS.all[lang]} />
-        <ProjectList value={lang === "en" ? projects : esProjects} />
+        <ProjectList value={(lang === "en" ? projects : esProjects).filter((p) => p.name !== FEATURED_PROJECT)} />
       </section>
 
       <section id="writing">

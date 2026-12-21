@@ -9,6 +9,7 @@ interface Props {
 }
 
 const ITEMS = [
+  { id: "proof", label: SECTIONS.proof },
   { id: "experience", label: SECTIONS.experience },
   { id: "projects", label: SECTIONS.projects },
   { id: "writing", label: SECTIONS.writing },
@@ -65,7 +66,7 @@ export function NavMenu({ className }: Props) {
               className={cn("h-5 w-1.5 transition-colors", active ? "bg-signal" : "bg-transparent")}
             />
             <span>
-              {String(i + 1).padStart(2, "0")} / {item.label[lang]}
+              {String(i).padStart(2, "0")} / {item.label[lang]}
             </span>
           </a>
         );
