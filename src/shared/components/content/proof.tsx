@@ -1,4 +1,4 @@
-import { FEATURED_PROJECT, FEATURED_VIDEO_ID, FEATURED_VIDEO_PITCH, SECTIONS } from "@constants/defaults";
+import { FEATURED_PROJECT, FEATURED_VIDEO_ID, FEATURED_VIDEO_PITCH, FEATURED_VIDEO_TITLE, SECTIONS } from "@constants/defaults";
 import { esProjects, projects } from "@constants/projects";
 import youtubeVideos from "@constants/youtube-videos.json";
 import { useStore } from "@nanostores/react";
@@ -42,7 +42,9 @@ function FeaturedVideo() {
       </div>
       <div className="flex flex-col gap-2 p-5">
         <p className="text-xs uppercase tracking-wider text-signal">video</p>
-        <p className="text-lg font-bold text-foreground md:text-xl">{video.title}</p>
+        <p className="text-lg font-bold text-foreground md:text-xl" title={video.title}>
+          {FEATURED_VIDEO_TITLE || video.title}
+        </p>
         <p className="text-sm text-foreground/80 md:text-base">{FEATURED_VIDEO_PITCH[lang]}</p>
         <a
           href={video.link}

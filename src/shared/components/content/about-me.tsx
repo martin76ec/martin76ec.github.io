@@ -1,6 +1,6 @@
 import { Icon } from "@components/icon";
 import { NavMenu } from "@components/nav-menu/nav-menu";
-import { authorLocation, authorName, authorRole, authorTagline, socialLinks } from "@constants/aboutme";
+import { authorFocus, authorLocation, authorName, authorRole, authorTagline, socialLinks } from "@constants/aboutme";
 import { cn } from "@lib/utils";
 import { useStore } from "@nanostores/react";
 import { langStore } from "src/shared/stores/lang-store";
@@ -17,20 +17,6 @@ const SOCIALS = [
   { name: "huggingface", href: socialLinks.huggingface, label: "Hugging Face" },
 ] as const;
 
-// LeWM (JEPA world model) training loop, drawn in the sidebar footer:
-// encode frames, predict the next embedding from the action, MSE + SIGReg.
-const LEWM_DIAGRAM = String.raw`
- o(t)   ─> [ ViT ] ─> z(t) ──┐
-                             v
- a(t)   ───────────> [ AdaLN pred ]
-                             │
-                             v
-                          ẑ(t+1)
-                             ^ MSE
- o(t+1) ─> [ ViT ] ─> z(t+1) ┘
-                        │
-                        └─> SIGReg`.slice(1); // drop the leading newline
-
 export function AboutMe({ className }: Props) {
   const lang = useStore(langStore);
 
@@ -41,7 +27,10 @@ export function AboutMe({ className }: Props) {
         <h1 className="text-5xl font-bold leading-[1.05] md:text-6xl">{authorName}</h1>
         <div>
           <p className="text-xl md:text-2xl">{authorRole[lang]}</p>
-          <p className="text-base text-muted-foreground">[{authorLocation}]</p>
+          <p className="flex flex-wrap gap-x-2 text-base text-muted-foreground">
+            <span className="whitespace-nowrap">[{authorLocation}]</span>
+            <span className="whitespace-nowrap text-signal/90">[{authorFocus[lang]}]</span>
+          </p>
         </div>
         <p className="mt-4 max-w-xs border-l border-border pl-5 text-base leading-relaxed text-foreground/90">
           {authorTagline[lang]}
@@ -59,11 +48,6 @@ export function AboutMe({ className }: Props) {
           ))}
         </div>
       </div>
-
-      <figure className="mt-auto hidden select-none lg:block">
-        <figcaption className="mb-2 text-xs text-muted-foreground/70">{"// lewm: jepa world model"}</figcaption>
-        <pre aria-hidden className="text-[11px] leading-[1.3] text-muted-foreground/70">{LEWM_DIAGRAM}</pre>
-      </figure>
     </div>
   );
 }

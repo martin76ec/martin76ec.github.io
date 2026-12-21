@@ -68,6 +68,8 @@ export const SECTIONS = {
 
 /** What the "00 / Proof of work" block shows: a YouTube video id and a project name from projects.ts. */
 export const FEATURED_VIDEO_ID = "_Z2A4Gl0N1Y";
+/** Shorter display title for the featured card; the full YouTube title stays in youtube-videos.json. */
+export const FEATURED_VIDEO_TITLE = "Fine-tuning GPT-2 in pure Python";
 export const FEATURED_VIDEO_PITCH = {
   en: "Fine-tuning a language model from scratch: no notebooks, no AI-written code.",
   es: "Ajustando un modelo de lenguaje desde cero: sin notebooks, sin código escrito por IA.",

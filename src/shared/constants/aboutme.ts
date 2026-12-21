@@ -1,7 +1,7 @@
 export const authorName = "Martin Larrea";
 export const authorRole = {
   en: "Software Engineer",
-  es: "Ingeniero de Software y Emprendedor",
+  es: "Ingeniero de Software",
 };
 export const authorDesc = {
   en: `I'm an Engineer from Quito, Ecuador, who aims to build things that our society can benefit from. These days I'm exploring world models, systems that learn how the world works, in search of machine intelligence.`,
@@ -9,6 +9,10 @@ export const authorDesc = {
 };
 
 export const authorLocation = "Quito, Ecuador";
+export const authorFocus = {
+  en: "→ machine learning",
+  es: "→ aprendizaje automático",
+};
 export const authorTagline = {
   en: "I would like to see machines think for themselves.",
   es: "Me gustaría ver a las máquinas pensar por sí mismas.",
