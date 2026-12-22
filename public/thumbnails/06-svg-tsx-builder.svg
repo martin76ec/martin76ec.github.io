@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="svg-tsx-builder thumbnail">
+  <style>
+    .ink{fill:none;stroke:#F3F2EE;stroke-width:7;stroke-linecap:square;stroke-linejoin:miter}
+    .mint{fill:none;stroke:#86E7B8;stroke-width:8;stroke-linecap:square;stroke-linejoin:miter}
+    .inkfill{fill:#F3F2EE}.mintfill{fill:#86E7B8}
+  </style>
+  <rect width="256" height="256" fill="#101615"/>
+  <rect x="2" y="2" width="252" height="252" fill="none" stroke="#31413A" stroke-width="3"/>
+  <path class="ink" d="m96 77-42 51 42 51m64-102 42 51-42 51"/><path class="mint" d="M106 158c7-52 40-54 46-4"/><circle class="mintfill" cx="106" cy="158" r="6"/><circle class="mintfill" cx="152" cy="154" r="6"/>
+</svg>

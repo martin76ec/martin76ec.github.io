@@ -8,7 +8,6 @@ export const authorDesc = {
   es: `Soy un ingeniero de 28 años de Quito, Ecuador, que busca construir cosas de las que nuestra sociedad pueda beneficiarse. Hoy exploro los modelos del mundo, sistemas que aprenden cómo funciona el mundo, en busca de la inteligencia de las máquinas.`,
 };
 
-export const authorLocation = "Quito, Ecuador";
 export const authorFocus = {
   en: "→ machine learning",
   es: "→ aprendizaje automático",
@@ -16,10 +15,6 @@ export const authorFocus = {
 export const authorTagline = {
   en: "I would like to see machines think for themselves.",
   es: "Me gustaría ver a las máquinas pensar por sí mismas.",
-};
-export const authorShort = {
-  en: "Engineer from Quito, Ecuador.",
-  es: "Ingeniero de Quito, Ecuador.",
 };
 
 export const socialLinks = {

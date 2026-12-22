@@ -98,7 +98,7 @@ export function FeaturedProjectCard({ project }: { project: Project }) {
           {project.kind && (
             <>
               <span aria-hidden className="h-4 w-px bg-border" />
-              <span className="text-sm text-muted-foreground">{project.kind}</span>
+              <span className="text-xs text-muted-foreground/60">{project.kind}</span>
             </>
           )}
         </div>

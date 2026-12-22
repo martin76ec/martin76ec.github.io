@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="SAM vs YOLO thumbnail">
+  <style>
+    .ink{fill:none;stroke:#F3F2EE;stroke-width:7;stroke-linecap:square;stroke-linejoin:miter}
+    .mint{fill:none;stroke:#86E7B8;stroke-width:8;stroke-linecap:square;stroke-linejoin:miter}
+    .inkfill{fill:#F3F2EE}.mintfill{fill:#86E7B8}
+  </style>
+  <rect width="256" height="256" fill="#101615"/>
+  <rect x="2" y="2" width="252" height="252" fill="none" stroke="#31413A" stroke-width="3"/>
+  <path class="ink" d="M61 100V70h74m-74 86v30h74m60-86V70h-31m31 86v30h-31"/><path class="mint" d="M107 102c12-18 39-20 56-5 18 16 20 47 2 64-16 15-41 14-56-2-16-17-17-40-2-57z"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="jepa-lnn thumbnail">
+  <style>
+    .ink{fill:none;stroke:#F3F2EE;stroke-width:7;stroke-linecap:square;stroke-linejoin:miter}
+    .mint{fill:none;stroke:#86E7B8;stroke-width:8;stroke-linecap:square;stroke-linejoin:miter}
+    .inkfill{fill:#F3F2EE}.mintfill{fill:#86E7B8}
+  </style>
+  <rect width="256" height="256" fill="#101615"/>
+  <rect x="2" y="2" width="252" height="252" fill="none" stroke="#31413A" stroke-width="3"/>
+  <path class="mint" d="M63 128c22-34 44-34 65 0s43 34 65 0"/><circle class="inkfill" cx="63" cy="128" r="10"/><circle class="inkfill" cx="128" cy="128" r="10"/><circle class="inkfill" cx="193" cy="128" r="10"/>
+</svg>

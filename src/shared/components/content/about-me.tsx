@@ -1,6 +1,6 @@
 import { Icon } from "@components/icon";
 import { NavMenu } from "@components/nav-menu/nav-menu";
-import { authorFocus, authorLocation, authorName, authorRole, authorTagline, socialLinks } from "@constants/aboutme";
+import { authorFocus, authorName, authorRole, authorTagline, socialLinks } from "@constants/aboutme";
 import { cn } from "@lib/utils";
 import { useStore } from "@nanostores/react";
 import { langStore } from "src/shared/stores/lang-store";
@@ -28,7 +28,6 @@ export function AboutMe({ className }: Props) {
         <div>
           <p className="text-xl md:text-2xl">{authorRole[lang]}</p>
           <p className="flex flex-wrap gap-x-2 text-base text-muted-foreground">
-            <span className="whitespace-nowrap">[{authorLocation}]</span>
             <span className="whitespace-nowrap text-signal/90">[{authorFocus[lang]}]</span>
           </p>
         </div>

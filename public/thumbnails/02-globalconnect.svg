@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="GlobalConnect thumbnail">
+  <style>
+    .ink{fill:none;stroke:#F3F2EE;stroke-width:7;stroke-linecap:square;stroke-linejoin:miter}
+    .mint{fill:none;stroke:#86E7B8;stroke-width:8;stroke-linecap:square;stroke-linejoin:miter}
+    .inkfill{fill:#F3F2EE}.mintfill{fill:#86E7B8}
+  </style>
+  <rect width="256" height="256" fill="#101615"/>
+  <rect x="2" y="2" width="252" height="252" fill="none" stroke="#31413A" stroke-width="3"/>
+  <circle class="ink" cx="128" cy="128" r="65"/><path class="ink" d="M63 128h130M128 63c-24 32-24 98 0 130m0-130c24 32 24 98 0 130"/><path class="mint" d="M75 163c32-39 70-12 106-70"/><circle class="mintfill" cx="75" cy="163" r="6"/><circle class="mintfill" cx="181" cy="93" r="6"/>
+</svg>

@@ -56,9 +56,7 @@ export const SUMMARY = {
 
 export const SECTIONS = {
   proof: { en: "Proof of work", es: "Prueba de trabajo" },
-  proofTag: { en: "watch", es: "mira" },
   experience: { en: "Experience", es: "Experiencia" },
-  recent: { en: "recent", es: "reciente" },
   projects: { en: "Projects", es: "Proyectos" },
   selectedWork: { en: "Selected work", es: "Trabajo seleccionado" },
   writing: { en: "Writing", es: "Escritos" },

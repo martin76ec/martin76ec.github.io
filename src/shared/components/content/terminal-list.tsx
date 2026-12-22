@@ -2,17 +2,15 @@ import { cn } from "@lib/utils";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
-/** "01 / EXPERIENCE [recent]" header with a rule underneath, sticky inside the scroll panel. */
+/** "01 / EXPERIENCE" header with a rule underneath, sticky inside the scroll panel. */
 export function SectionHeader({
   index,
   title,
-  tag,
   href,
   hrefLabel,
 }: {
   index: string;
   title: string;
-  tag?: string;
   href?: string;
   hrefLabel?: string;
 }) {
@@ -22,7 +20,6 @@ export function SectionHeader({
         <span>{index}</span>
         <span className="text-muted-foreground">/</span>
         <span>{title}</span>
-        {tag && <span className="text-sm font-normal normal-case tracking-normal text-muted-foreground">[{tag}]</span>}
       </h2>
       {href && (
         <a
@@ -42,15 +39,15 @@ export function DotList({ items, max = 4, className }: { items: string[]; max?: 
   const shown = items.slice(0, max);
   const hidden = items.slice(max);
   return (
-    <p className={cn("text-sm text-muted-foreground", className)}>
+    <p className={cn("text-xs text-muted-foreground/60", className)}>
       {shown.map((item, i) => (
         <span key={item}>
-          {i > 0 && <span className="mx-2 text-muted-foreground/50">·</span>}
+          {i > 0 && <span className="mx-1.5 text-muted-foreground/30">·</span>}
           {item}
         </span>
       ))}
       {hidden.length > 0 && (
-        <span title={hidden.join(", ")} className="ml-2 text-muted-foreground/60">
+        <span title={hidden.join(", ")} className="ml-1.5 text-muted-foreground/40">
           +{hidden.length}
         </span>
       )}

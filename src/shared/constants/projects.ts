@@ -1,14 +1,7 @@
 import Acodear from "@lib/assets/acodear.png";
-import Musicfy from "@lib/assets/musicfy.png";
 import Portfolio from "@lib/assets/portfolio.png";
-import SvgBuilder from "@lib/assets/svg-builder.png";
 import Znotes from "@lib/assets/znotes.png";
-import EVals from "@lib/assets/e-vals.png";
-import SamVsYolo from "@lib/assets/sam-vs-yolo.png";
-import GlobalConnect from "@lib/assets/global-connect.png";
-import JepaLnn from "@lib/assets/jepa-lnn.png";
 import ComyIcon from "@lib/assets/comy-icon.png";
-import LewmPushT from "@lib/assets/lewm-push-t.png";
 
 export interface ProjectLink {
   label: string;
@@ -68,7 +61,7 @@ export const projects: Project[] = [
   },
   {
     name: "SAM vs YOLO",
-    image: SamVsYolo.src,
+    image: "/thumbnails/01-sam-vs-yolo.svg",
     description:
       "Live segmentation comparison between lightweight versions of YOLO and SAM, tested in real time using SuperTuxKart as the testing ground.",
     link: "https://martin76ec.github.io/sam-vs-yolo/",
@@ -76,7 +69,7 @@ export const projects: Project[] = [
   },
   {
     name: "GlobalConnect",
-    image: GlobalConnect.src,
+    image: "/thumbnails/02-globalconnect.svg",
     description:
       "GlobalProtect-compatible VPN plugin for the Omarchy bar. Lists, connects, and disconnects NetworkManager VPN profiles (OpenConnect and OpenVPN) without ever touching sudo.",
     link: "https://plugins.omarchy.org/plugin.html?id=dev.martin.global-connect",
@@ -84,7 +77,7 @@ export const projects: Project[] = [
   },
   {
     name: "LeWM Push-T Extended",
-    image: LewmPushT.src,
+    image: "/thumbnails/03-lewm-pusht-extended.svg",
     tagline: "World-model research: does a robot's imagination hold up on shapes it has never seen?",
     description:
       "A small (5.7M) JEPA world model trained from pixels on Push-T with new block shapes, testing whether its imagined rollouts hold up on shapes it has never seen.",
@@ -93,7 +86,7 @@ export const projects: Project[] = [
   },
   {
     name: "jepa-lnn",
-    image: JepaLnn.src,
+    image: "/thumbnails/04-jepa-lnn.svg",
     description:
       "Controlled experiments swapping LeWM's PushT world-model predictor for other architectures (Transformer, MLP, Liquid Neural Network), with a post-hoc decoder for qualitative rollout inspection.",
     link: "https://github.com/martin76ec/jepa-lnn",
@@ -101,14 +94,14 @@ export const projects: Project[] = [
   },
   {
     name: "e-vals",
-    image: EVals.src,
+    image: "/thumbnails/05-e-vals.svg",
     description: "A simple web app to evaluate mathematical expressions with a clean interface.",
     link: "https://github.com/martin76ec/e-vals",
     skills: ["TypeScript", "React", "Next.js"],
   },
   {
     name: "svg-tsx-builder",
-    image: SvgBuilder.src,
+    image: "/thumbnails/06-svg-tsx-builder.svg",
     description:
       "A library to manage your icons without overhead. It transforms your SVGs into individual React components with an easy-to-use selector.",
     link: "https://github.com/martin76ec/svg-tsx-builder",
@@ -116,7 +109,7 @@ export const projects: Project[] = [
   },
   {
     name: "Musicfy",
-    image: Musicfy.src,
+    image: "/thumbnails/07-musicfy.svg",
     description:
       "A project collection designed to create a self-hosted music streaming platform, offering complete control and customization for your music experience.",
     link: "https://github.com/martin76ec/musicfy",
@@ -157,7 +150,7 @@ export const esProjects: Project[] = [
   },
   {
     name: "SAM vs YOLO",
-    image: SamVsYolo.src,
+    image: "/thumbnails/01-sam-vs-yolo.svg",
     description:
       "Comparación en vivo de segmentación entre versiones ligeras de YOLO y SAM, probadas en tiempo real usando SuperTuxKart como banco de pruebas.",
     link: "https://martin76ec.github.io/sam-vs-yolo/",
@@ -165,7 +158,7 @@ export const esProjects: Project[] = [
   },
   {
     name: "GlobalConnect",
-    image: GlobalConnect.src,
+    image: "/thumbnails/02-globalconnect.svg",
     description:
       "Plugin de VPN compatible con GlobalProtect para la barra de Omarchy. Lista, conecta y desconecta perfiles VPN de NetworkManager (OpenConnect y OpenVPN) sin usar sudo.",
     link: "https://plugins.omarchy.org/plugin.html?id=dev.martin.global-connect",
@@ -173,7 +166,7 @@ export const esProjects: Project[] = [
   },
   {
     name: "LeWM Push-T Extended",
-    image: LewmPushT.src,
+    image: "/thumbnails/03-lewm-pusht-extended.svg",
     tagline: "Investigación en modelos del mundo: ¿la imaginación de un robot se sostiene con formas que nunca ha visto?",
     description:
       "Un modelo de mundo JEPA pequeño (5.7M) entrenado desde píxeles en Push-T con nuevas formas de bloque, que evalúa si sus rollouts imaginados se sostienen en formas que nunca ha visto.",
@@ -182,7 +175,7 @@ export const esProjects: Project[] = [
   },
   {
     name: "jepa-lnn",
-    image: JepaLnn.src,
+    image: "/thumbnails/04-jepa-lnn.svg",
     description:
       "Experimentos controlados reemplazando el predictor del modelo de mundo PushT de LeWM por otras arquitecturas (Transformer, MLP, Liquid Neural Network), con un decoder post-hoc para inspección cualitativa de rollouts.",
     link: "https://github.com/martin76ec/jepa-lnn",
@@ -190,7 +183,7 @@ export const esProjects: Project[] = [
   },
   {
     name: "svg-tsx-builder",
-    image: SvgBuilder.src,
+    image: "/thumbnails/06-svg-tsx-builder.svg",
     description:
       "Un potente paquete npm diseñado para convertir una colección de íconos SVG en componentes individuales de TypeScript (TSX). Incluye un componente Icon versátil que permite a los desarrolladores renderizar cualquier ícono de manera dinámica. Ideal para proyectos que requieren una gestión de íconos escalable y mantenible.",
     link: "https://github.com/martin76ec/svg-tsx-builder",
@@ -205,7 +198,7 @@ export const esProjects: Project[] = [
   },
   {
     name: "Musicfy",
-    image: Musicfy.src,
+    image: "/thumbnails/07-musicfy.svg",
     description:
       "Una colección de proyectos diseñada para crear una plataforma de streaming de música autoalojada, que ofrece control total y personalización para tu experiencia musical.",
     link: "https://github.com/martin76ec/musicfy",
@@ -213,7 +206,7 @@ export const esProjects: Project[] = [
   },
   {
     name: "e-vals",
-    image: EVals.src,
+    image: "/thumbnails/05-e-vals.svg",
     description: "Una aplicación web sencilla para evaluar expresiones matemáticas con una interfaz limpia.",
     link: "https://github.com/martin76ec/e-vals",
     skills: ["TypeScript", "React", "Next.js"],
